@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Cloud Practitioner — Mapa de Repaso</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --bg2: #111520;
+    --bg3: #171d2d;
+    --border: #1e2640;
+    --text: #c8d0e8;
+    --muted: #5a6485;
+    --white: #eef1fb;
+
+    --iam: #a78bfa;
+    --iam-bg: #1a1530;
+    --iam-border: #2d2050;
+
+    
+    --ec2: #fb923c;
+    --ec2-bg: #1e1408;
+    --ec2-border: #3d2a10;
+
+    --storage: #fbbf24;
+    --storage-bg: #1c1808;
+    --storage-border: #3a3010;
+
+    --elb: #34d399;
+    --elb-bg: #081a14;
+    --elb-border: #103828;
+
+    --s3: #60a5fa;
+    --s3-bg: #081422;
+    --s3-border: #0e2a44;
+
+    --db: #4ade80;
+    --db-bg: #081408;
+    --db-border: #0f2c10;
+
+    --containers: #f472b6;
+    --containers-bg: #1a0818;
+    --containers-border: #3a1030;
+
+    --deploy: #94a3b8;
+    --deploy-bg: #10141e;
+    --deploy-border: #1e2638;
+
+    --global: #22d3ee;
+    --global-bg: #041418;
+    --global-border: #083038;
+
+    --integrations: #c084fc;
+    --integrations-bg: #130c1e;
+    --integrations-border: #2a1840;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  header p {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .progress-track {
+    width: 200px;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 50%;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    border-radius: 2px;
+  }
+
+  .grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .section {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .card {
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card:hover {
+    transform: translateY(-1px);
+    z-index: 1;
+  }
+
+  .card-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .card-sub {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.4;
+  }
+
+  .card-tag {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* === MODAL === */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+
+  .overlay.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: modalIn 0.18s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg2);
+    border-radius: 14px 14px 0 0;
+    z-index: 1;
+  }
+
+  .modal-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .modal-section-label {
+    font-size: 0.68rem;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 3px;
+  }
+
+  .modal-close {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.1s;
+  }
+
+  .modal-close:hover { color: var(--white); border-color: var(--text); }
+
+  .modal-body {
+    padding: 20px 24px 24px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .modal-body h3 {
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 20px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-body h3:first-child { margin-top: 0; }
+
+  .modal-body p { margin-bottom: 10px; }
+
+  .modal-body ul {
+    padding-left: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .modal-body ul li::before {
+    content: '→ ';
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
+
+  .exam-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid #fbbf24;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-top: 16px;
+    font-size: 0.82rem;
+  }
+
+  .exam-box strong {
+    display: block;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    color: #fbbf24;
+    margin-bottom: 8px;
+  }
+
+  .exam-box ul { gap: 4px; }
+
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  th {
+    text-align: left;
+    padding: 7px 10px;
+    background: var(--bg3);
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  code {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8em;
+  }
+
+  /* Colores por sección */
+  .s-iam .section-header { background: var(--iam-bg); color: var(--iam); border-bottom: 1px solid var(--iam-border); }
+  .s-iam .section-dot { background: var(--iam); }
+  .s-iam .cards { background: var(--iam-border); }
+  .s-iam .card { background: var(--iam-bg); }
+  .s-iam .card:hover { background: #1f1a38; }
+  .s-iam .card-tag { background: var(--iam-border); color: var(--iam); }
+
+  .s-ec2 .section-header { background: var(--ec2-bg); color: var(--ec2); border-bottom: 1px solid var(--ec2-border); }
+  .s-ec2 .section-dot { background: var(--ec2); }
+  .s-ec2 .cards { background: var(--ec2-border); }
+  .s-ec2 .card { background: var(--ec2-bg); }
+  .s-ec2 .card:hover { background: #241808; }
+  .s-ec2 .card-tag { background: var(--ec2-border); color: var(--ec2); }
+
+  .s-storage .section-header { background: var(--storage-bg); color: var(--storage); border-bottom: 1px solid var(--storage-border); }
+  .s-storage .section-dot { background: var(--storage); }
+  .s-storage .cards { background: var(--storage-border); }
+  .s-storage .card { background: var(--storage-bg); }
+  .s-storage .card:hover { background: #201c0a; }
+  .s-storage .card-tag { background: var(--storage-border); color: var(--storage); }
+
+  .s-elb .section-header { background: var(--elb-bg); color: var(--elb); border-bottom: 1px solid var(--elb-border); }
+  .s-elb .section-dot { background: var(--elb); }
+  .s-elb .cards { background: var(--elb-border); }
+  .s-elb .card { background: var(--elb-bg); }
+  .s-elb .card:hover { background: #0a1e18; }
+  .s-elb .card-tag { background: var(--elb-border); color: var(--elb); }
+
+  .s-s3 .section-header { background: var(--s3-bg); color: var(--s3); border-bottom: 1px solid var(--s3-border); }
+  .s-s3 .section-dot { background: var(--s3); }
+  .s-s3 .cards { background: var(--s3-border); }
+  .s-s3 .card { background: var(--s3-bg); }
+  .s-s3 .card:hover { background: #0c1a2e; }
+  .s-s3 .card-tag { background: var(--s3-border); color: var(--s3); }
+
+  .s-db .section-header { background: var(--db-bg); color: var(--db); border-bottom: 1px solid var(--db-border); }
+  .s-db .section-dot { background: var(--db); }
+  .s-db .cards { background: var(--db-border); }
+  .s-db .card { background: var(--db-bg); }
+  .s-db .card:hover { background: #0c1a0c; }
+  .s-db .card-tag { background: var(--db-border); color: var(--db); }
+
+  .s-containers .section-header { background: var(--containers-bg); color: var(--containers); border-bottom: 1px solid var(--containers-border); }
+  .s-containers .section-dot { background: var(--containers); }
+  .s-containers .cards { background: var(--containers-border); }
+  .s-containers .card { background: var(--containers-bg); }
+  .s-containers .card:hover { background: #200c20; }
+  .s-containers .card-tag { background: var(--containers-border); color: var(--containers); }
+
+  .s-deploy .section-header { background: var(--deploy-bg); color: var(--deploy); border-bottom: 1px solid var(--deploy-border); }
+  .s-deploy .section-dot { background: var(--deploy); }
+  .s-deploy .cards { background: var(--deploy-border); }
+  .s-deploy .card { background: var(--deploy-bg); }
+  .s-deploy .card:hover { background: #141820; }
+  .s-deploy .card-tag { background: var(--deploy-border); color: var(--deploy); }
+
+  .s-global .section-header { background: var(--global-bg); color: var(--global); border-bottom: 1px solid var(--global-border); }
+  .s-global .section-dot { background: var(--global); }
+  .s-global .cards { background: var(--global-border); }
+  .s-global .card { background: var(--global-bg); }
+  .s-global .card:hover { background: #061820; }
+  .s-global .card-tag { background: var(--global-border); color: var(--global); }
+
+  .s-integrations .section-header { background: var(--integrations-bg); color: var(--integrations); border-bottom: 1px solid var(--integrations-border); }
+  .s-integrations .section-dot { background: var(--integrations); }
+  .s-integrations .cards { background: var(--integrations-border); }
+  .s-integrations .card { background: var(--integrations-bg); }
+  .s-integrations .card:hover { background: #180e28; }
+  .s-integrations .card-tag { background: var(--integrations-border); color: var(--integrations); }
+
+  @media (max-width: 500px) {
+    .cards { grid-template-columns: 1fr 1fr; }
+    header h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AWS Cloud Practitioner<br>Mapa de Repaso</h1>
+  <p>CLF-C02 · Primera mitad del curso · Haz clic en cualquier tarjeta</p>
+  <div class="progress-bar">
+    <span>Progreso del curso</span>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <span>50%</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <!-- IAM -->
+  <div class="section s-iam">
+    <div class="section-header"><span class="section-dot"></span>IAM — Gestión de identidades y accesos</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('iam-usuarios')">
+        <div class="card-name">Usuarios</div>
+        <div class="card-sub">Persona real con contraseña para la consola</div>
+        <span class="card-tag">IDENTITY</span>
+      </div>
+      <div class="card" onclick="openModal('iam-grupos')">
+        <div class="card-name">Grupos</div>
+        <div class="card-sub">Colección de usuarios con permisos compartidos</div>
+        <span class="card-tag">IDENTITY</span>
+      </div>
+      <div class="card" onclick="openModal('iam-politicas')">
+        <div class="card-name">Políticas</div>
+        <div class="card-sub">JSON que define qué está permitido o denegado</div>
+        <span class="card-tag">PERMISOS</span>
+      </div>
+      <div class="card" onclick="openModal('iam-roles')">
+        <div class="card-name">Roles</div>
+        <div class="card-sub">Permisos temporales para servicios AWS</div>
+        <span class="card-tag">PERMISOS</span>
+      </div>
+      <div class="card" onclick="openModal('iam-mfa')">
+        <div class="card-name">MFA + Password Policy</div>
+        <div class="card-sub">Seguridad en el acceso a la cuenta</div>
+        <span class="card-tag">SEGURIDAD</span>
+      </div>
+      <div class="card" onclick="openModal('iam-cli')">
+        <div class="card-name">CLI / SDK / Access Keys</div>
+        <div class="card-sub">Acceso programático a AWS</div>
+        <span class="card-tag">ACCESO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EC2 -->
+  <div class="section s-ec2">
+    <div class="section-header"><span class="section-dot"></span>EC2 — Máquinas virtuales en la nube</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('ec2-instancia')">
+        <div class="card-name">Instancia EC2</div>
+        <div class="card-sub">AMI + CPU/RAM + Storage + Security Groups</div>
+        <span class="card-tag">COMPUTE</span>
+      </div>
+      <div class="card" onclick="openModal('ec2-sg')">
+        <div class="card-name">Security Groups</div>
+        <div class="card-sub">Firewall que controla el tráfico de la instancia</div>
+        <span class="card-tag">RED</span>
+      </div>
+      <div class="card" onclick="openModal('ec2-userdata')">
+        <div class="card-name">User Data</div>
+        <div class="card-sub">Script que corre en el primer arranque</div>
+        <span class="card-tag">CONFIG</span>
+      </div>
+      <div class="card" onclick="openModal('ec2-ondemand')">
+        <div class="card-name">On-Demand</div>
+        <div class="card-sub">Pago por hora/seg, sin compromiso</div>
+        <span class="card-tag">PRICING</span>
+      </div>
+      <div class="card" onclick="openModal('ec2-reserved')">
+        <div class="card-name">Reserved</div>
+        <div class="card-sub">Hasta 72% descuento, 1 o 3 años</div>
+        <span class="card-tag">PRICING</span>
+      </div>
+      <div class="card" onclick="openModal('ec2-spot')">
+        <div class="card-name">Spot</div>
+        <div class="card-sub">Hasta 90% descuento, puede interrumpirse</div>
+        <span class="card-tag">PRICING</span>
+      </div>
+      <div class="card" onclick="openModal('ec2-dedicated')">
+        <div class="card-name">Dedicated Host</div>
+        <div class="card-sub">Servidor físico exclusivo para ti</div>
+        <span class="card-tag">PRICING</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALMACENAMIENTO EC2 -->
+  <div class="section s-storage">
+    <div class="section-header"><span class="section-dot"></span>Almacenamiento de instancias EC2</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('ebs')">
+        <div class="card-name">EBS</div>
+        <div class="card-sub">Disco de red, una AZ, persiste al apagar</div>
+        <span class="card-tag">BLOCK</span>
+      </div>
+      <div class="card" onclick="openModal('ebs-snapshot')">
+        <div class="card-name">EBS Snapshots</div>
+        <div class="card-sub">Backup del disco, copia entre AZs/regiones</div>
+        <span class="card-tag">BACKUP</span>
+      </div>
+      <div class="card" onclick="openModal('ami')">
+        <div class="card-name">AMI</div>
+        <div class="card-sub">Imagen del SO con tus personalizaciones</div>
+        <span class="card-tag">IMAGE</span>
+      </div>
+      <div class="card" onclick="openModal('instance-store')">
+        <div class="card-name">Instance Store</div>
+        <div class="card-sub">Disco físico ultra rápido, efímero</div>
+        <span class="card-tag">BLOCK</span>
+      </div>
+      <div class="card" onclick="openModal('efs')">
+        <div class="card-name">EFS</div>
+        <div class="card-sub">Sistema de archivos en red, multi-instancia</div>
+        <span class="card-tag">FILE</span>
+      </div>
+      <div class="card" onclick="openModal('fsx')">
+        <div class="card-name">FSx</div>
+        <div class="card-sub">Windows NTFS o Lustre HPC, gestionado</div>
+        <span class="card-tag">FILE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELB y ASG -->
+  <div class="section s-elb">
+    <div class="section-header"><span class="section-dot"></span>ELB y ASG — Alta disponibilidad y escalabilidad</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('elb')">
+        <div class="card-name">ELB</div>
+        <div class="card-sub">Distribuye tráfico entre instancias EC2</div>
+        <span class="card-tag">RED</span>
+      </div>
+      <div class="card" onclick="openModal('asg')">
+        <div class="card-name">Auto Scaling Group</div>
+        <div class="card-sub">Escala instancias según la demanda</div>
+        <span class="card-tag">ESCALA</span>
+      </div>
+      <div class="card" onclick="openModal('conceptos-escala')">
+        <div class="card-name">HA vs Escalabilidad vs Elasticidad</div>
+        <div class="card-sub">4 conceptos clave para el examen</div>
+        <span class="card-tag">CONCEPTO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 -->
+  <div class="section s-s3">
+    <div class="section-header"><span class="section-dot"></span>Amazon S3 — Almacenamiento de objetos</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('s3-buckets')">
+        <div class="card-name">Buckets y Objetos</div>
+        <div class="card-sub">Nombre único global, ligado a una región</div>
+        <span class="card-tag">CORE</span>
+      </div>
+      <div class="card" onclick="openModal('s3-seguridad')">
+        <div class="card-name">Seguridad S3</div>
+        <div class="card-sub">IAM + Bucket Policy + Cifrado SSE</div>
+        <span class="card-tag">SEGURIDAD</span>
+      </div>
+      <div class="card" onclick="openModal('s3-versioning')">
+        <div class="card-name">Versionado</div>
+        <div class="card-sub">Múltiples versiones, nivel bucket únicamente</div>
+        <span class="card-tag">FEATURE</span>
+      </div>
+      <div class="card" onclick="openModal('s3-clases')">
+        <div class="card-name">Clases de almacenamiento</div>
+        <div class="card-sub">Standard, IA, One Zone-IA, Glacier…</div>
+        <span class="card-tag">PRICING</span>
+      </div>
+      <div class="card" onclick="openModal('s3-replication')">
+        <div class="card-name">Replicación CRR/SRR</div>
+        <div class="card-sub">Requiere versionado en ambos buckets</div>
+        <span class="card-tag">FEATURE</span>
+      </div>
+      <div class="card" onclick="openModal('s3-otros')">
+        <div class="card-name">Website / Snow / Gateway</div>
+        <div class="card-sub">Web estática, migración física, híbrido</div>
+        <span class="card-tag">FEATURE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BASES DE DATOS -->
+  <div class="section s-db">
+    <div class="section-header"><span class="section-dot"></span>Bases de datos y analítica</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('rds')">
+        <div class="card-name">RDS / Aurora</div>
+        <div class="card-sub">SQL gestionado, Multi-AZ, Read Replicas</div>
+        <span class="card-tag">SQL</span>
+      </div>
+      <div class="card" onclick="openModal('dynamodb')">
+        <div class="card-name">DynamoDB + DAX</div>
+        <div class="card-sub">NoSQL serverless + caché en memoria</div>
+        <span class="card-tag">NOSQL</span>
+      </div>
+      <div class="card" onclick="openModal('elasticache')">
+        <div class="card-name">ElastiCache</div>
+        <div class="card-sub">Redis/Memcached, base de datos en memoria</div>
+        <span class="card-tag">CACHE</span>
+      </div>
+      <div class="card" onclick="openModal('redshift')">
+        <div class="card-name">Redshift / Athena</div>
+        <div class="card-sub">Data warehouse OLAP / SQL directo en S3</div>
+        <span class="card-tag">ANALYTICS</span>
+      </div>
+      <div class="card" onclick="openModal('glue')">
+        <div class="card-name">Glue / QuickSight</div>
+        <div class="card-sub">ETL gestionado / dashboards serverless</div>
+        <span class="card-tag">ANALYTICS</span>
+      </div>
+      <div class="card" onclick="openModal('otros-db')">
+        <div class="card-name">Neptune / QLDB / DocumentDB</div>
+        <div class="card-sub">Grafos, ledger inmutable, JSON NoSQL</div>
+        <span class="card-tag">ESPECIAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDORES -->
+  <div class="section s-containers">
+    <div class="section-header"><span class="section-dot"></span>Contenedores y cómputo adicional</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('docker-ecs')">
+        <div class="card-name">Docker / ECS</div>
+        <div class="card-sub">Contenedores corriendo en instancias EC2</div>
+        <span class="card-tag">CONTAINERS</span>
+      </div>
+      <div class="card" onclick="openModal('fargate')">
+        <div class="card-name">Fargate</div>
+        <div class="card-sub">Contenedores serverless, sin gestionar EC2</div>
+        <span class="card-tag">SERVERLESS</span>
+      </div>
+      <div class="card" onclick="openModal('ecr-batch')">
+        <div class="card-name">ECR / Batch / Lightsail</div>
+        <div class="card-sub">Registro, trabajos por lotes, apps simples</div>
+        <span class="card-tag">COMPUTE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESPLIEGUE -->
+  <div class="section s-deploy">
+    <div class="section-header"><span class="section-dot"></span>Despliegue y gestión de infraestructura a escala</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('cloudformation')">
+        <div class="card-name">CloudFormation</div>
+        <div class="card-sub">Infraestructura como código en YAML/JSON</div>
+        <span class="card-tag">IaC</span>
+      </div>
+      <div class="card" onclick="openModal('cdk')">
+        <div class="card-name">CDK</div>
+        <div class="card-sub">IaC con tu lenguaje de programación</div>
+        <span class="card-tag">IaC</span>
+      </div>
+      <div class="card" onclick="openModal('beanstalk')">
+        <div class="card-name">Elastic Beanstalk</div>
+        <div class="card-sub">PaaS: solo sube tu código, AWS maneja el resto</div>
+        <span class="card-tag">PAAS</span>
+      </div>
+      <div class="card" onclick="openModal('cicd')">
+        <div class="card-name">CodeCommit / Build / Deploy / Pipeline</div>
+        <div class="card-sub">CI/CD completo nativo de AWS</div>
+        <span class="card-tag">CI/CD</span>
+      </div>
+      <div class="card" onclick="openModal('ssm')">
+        <div class="card-name">Systems Manager (SSM)</div>
+        <div class="card-sub">Gestiona instancias sin necesitar SSH</div>
+        <span class="card-tag">OPS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL -->
+  <div class="section s-global">
+    <div class="section-header"><span class="section-dot"></span>Infraestructura global de AWS</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('route53')">
+        <div class="card-name">Route 53</div>
+        <div class="card-sub">DNS gestionado con failover y routing</div>
+        <span class="card-tag">DNS</span>
+      </div>
+      <div class="card" onclick="openModal('cloudfront')">
+        <div class="card-name">CloudFront</div>
+        <div class="card-sub">CDN, caché en Edge Locations globales</div>
+        <span class="card-tag">CDN</span>
+      </div>
+      <div class="card" onclick="openModal('global-accelerator')">
+        <div class="card-name">Global Accelerator</div>
+        <div class="card-sub">Enruta tráfico por la red interna de AWS</div>
+        <span class="card-tag">RED</span>
+      </div>
+      <div class="card" onclick="openModal('s3-transfer')">
+        <div class="card-name">S3 Transfer Acceleration</div>
+        <div class="card-sub">Subidas rápidas a S3 vía Edge Locations</div>
+        <span class="card-tag">S3</span>
+      </div>
+      <div class="card" onclick="openModal('outposts')">
+        <div class="card-name">Outposts / WaveLength / Local Zones</div>
+        <div class="card-sub">AWS en tu data center o ultra baja latencia</div>
+        <span class="card-tag">HYBRID</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTEGRACIONES -->
+  <div class="section s-integrations">
+    <div class="section-header"><span class="section-dot"></span>Integraciones del Cloud — Mensajería</div>
+    <div class="cards">
+      <div class="card" onclick="openModal('sqs')">
+        <div class="card-name">SQS</div>
+        <div class="card-sub">Cola de mensajes para desacoplar servicios</div>
+        <span class="card-tag">QUEUE</span>
+      </div>
+      <div class="card" onclick="openModal('sns')">
+        <div class="card-name">SNS</div>
+        <div class="card-sub">Notificaciones pub/sub a múltiples suscriptores</div>
+        <span class="card-tag">PUB/SUB</span>
+      </div>
+      <div class="card" onclick="openModal('kinesis')">
+        <div class="card-name">Kinesis</div>
+        <div class="card-sub">Procesamiento de streams en tiempo real</div>
+        <span class="card-tag">STREAM</span>
+      </div>
+      <div class="card" onclick="openModal('mq')">
+        <div class="card-name">Amazon MQ</div>
+        <div class="card-sub">Broker gestionado para apps existentes</div>
+        <span class="card-tag">BROKER</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- OVERLAY / MODAL -->
+<div class="overlay" id="overlay" onclick="closeOnOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-section-label" id="modal-section"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+
+  /* =========== IAM =========== */
+  'iam-usuarios': {
+    title: 'Usuarios IAM',
+    section: 'IAM — Gestión de identidades y accesos',
+    color: '#a78bfa',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un usuario IAM representa a una <strong>persona real</strong> (o aplicación) que necesita acceso a AWS. Tiene credenciales propias: contraseña para la consola web, y/o Access Keys para la CLI/SDK.</p>
+      <h3>Regla de oro</h3>
+      <p>Nunca uses la cuenta <strong>root</strong> para el día a día. Crea un usuario IAM con los permisos que necesitas y usa ese. El root solo para configuración inicial.</p>
+      <h3>Caso real</h3>
+      <p>En una empresa, cada desarrollador tiene su propio usuario IAM. Juan tiene acceso a S3 y Lambda. María tiene acceso a RDS. Nadie comparte credenciales.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Un usuario puede pertenecer a múltiples grupos</li>
+        <li>Los permisos se heredan del grupo + políticas directas</li>
+        <li>Por defecto, un usuario nuevo NO tiene permisos (principio de mínimo privilegio)</li>
+      </ul></div>`
+  },
+
+  'iam-grupos': {
+    title: 'Grupos IAM',
+    section: 'IAM — Gestión de identidades y accesos',
+    color: '#a78bfa',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un grupo es una <strong>colección de usuarios</strong>. Asignas políticas al grupo y todos los usuarios dentro heredan esos permisos automáticamente.</p>
+      <h3>Caso real</h3>
+      <p>Tienes un grupo <code>Developers</code> con acceso a Lambda, S3, y DynamoDB. Cuando entra un dev nuevo, solo lo agregas al grupo — no tienes que configurar permisos uno por uno.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Los grupos <strong>solo contienen usuarios</strong>, no otros grupos</li>
+        <li>Un usuario puede estar en múltiples grupos a la vez</li>
+        <li>Los grupos no tienen credenciales propias</li>
+      </ul></div>`
+  },
+
+  'iam-politicas': {
+    title: 'Políticas IAM',
+    section: 'IAM — Gestión de identidades y accesos',
+    color: '#a78bfa',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un documento <strong>JSON</strong> que define exactamente qué acciones están permitidas o denegadas, sobre qué recursos, y bajo qué condiciones.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Tipo</th><th>Descripción</th></tr>
+        <tr><td>AWS Managed</td><td>Creadas por AWS, listas para usar (ej. AmazonS3FullAccess)</td></tr>
+        <tr><td>Customer Managed</td><td>Las creas tú, más flexibles y reutilizables</td></tr>
+        <tr><td>Inline</td><td>Adjuntas directamente a un usuario/grupo/rol específico</td></tr>
+      </table></div>
+      <h3>Estructura básica</h3>
+      <p><code>Effect</code> (Allow/Deny) + <code>Action</code> (qué) + <code>Resource</code> (sobre qué)</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Un <strong>Deny explícito siempre gana</strong> sobre cualquier Allow</li>
+        <li>Por defecto todo está denegado (implicit deny)</li>
+      </ul></div>`
+  },
+
+  'iam-roles': {
+    title: 'Roles IAM',
+    section: 'IAM — Gestión de identidades y accesos',
+    color: '#a78bfa',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un rol es como un "sombrero de permisos" que un servicio AWS puede <strong>ponerse temporalmente</strong>. No tiene contraseña ni Access Keys fijos — sus credenciales son temporales y rotatorias.</p>
+      <h3>Caso real con ControlGastos</h3>
+      <p>Tu función Lambda necesita leer de DynamoDB. En vez de meter Access Keys hardcodeadas en el código (peligroso), le asignas un <strong>rol IAM</strong> a la Lambda con permisos de lectura en DynamoDB. AWS gestiona las credenciales automáticamente.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Los roles son para <strong>servicios AWS</strong> (Lambda, EC2, etc.), no para personas</li>
+        <li>Credenciales temporales = más seguro que Access Keys fijas</li>
+        <li>También se usan para acceso entre cuentas AWS (cross-account)</li>
+      </ul></div>`
+  },
+
+  'iam-mfa': {
+    title: 'MFA y Password Policy',
+    section: 'IAM — Gestión de identidades y accesos',
+    color: '#a78bfa',
+    body: `
+      <h3>MFA (Multi-Factor Authentication)</h3>
+      <p>Requiere algo que <strong>sabes</strong> (contraseña) + algo que <strong>tienes</strong> (dispositivo físico o app como Google Authenticator). Si roban tu contraseña, sin el segundo factor no pueden entrar.</p>
+      <h3>Password Policy</h3>
+      <p>Reglas que fuerzas en tu cuenta: longitud mínima, caracteres especiales, rotación periódica, historial de contraseñas anteriores.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>MFA en la cuenta root es <strong>obligatorio</strong> como best practice</li>
+        <li>Dispositivos MFA: Virtual (Google Auth), Hardware (YubiKey), U2F</li>
+      </ul></div>`
+  },
+
+  'iam-cli': {
+    title: 'CLI / SDK / Access Keys',
+    section: 'IAM — Gestión de identidades y accesos',
+    color: '#a78bfa',
+    body: `
+      <h3>3 formas de acceder a AWS</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Herramienta</th><th>Qué es</th><th>Requiere</th></tr>
+        <tr><td>Consola Web</td><td>Interfaz gráfica en el browser</td><td>Usuario + Contraseña</td></tr>
+        <tr><td>AWS CLI</td><td>Comandos en la terminal</td><td>Access Keys</td></tr>
+        <tr><td>AWS SDK</td><td>Librerías en tu código (Java, Python…)</td><td>Access Keys</td></tr>
+      </table></div>
+      <h3>Access Keys</h3>
+      <p>Par de credenciales: <code>Access Key ID</code> (como usuario) + <code>Secret Access Key</code> (como contraseña). <strong>Nunca las compartas ni las subas a GitHub.</strong></p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Access Keys son para acceso <strong>programático</strong>, no para la consola web</li>
+        <li>Auditoría: usa el <strong>IAM Credentials Report</strong> para ver quién tiene qué</li>
+      </ul></div>`
+  },
+
+  /* =========== EC2 =========== */
+  'ec2-instancia': {
+    title: 'Instancia EC2',
+    section: 'EC2 — Máquinas virtuales en la nube',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Una <strong>máquina virtual</strong> en la nube de AWS. Tú eliges el sistema operativo (AMI), el tamaño (CPU + RAM), el almacenamiento, y la red.</p>
+      <h3>Componentes al lanzarla</h3>
+      <ul>
+        <li><strong>AMI</strong> — imagen del sistema operativo base</li>
+        <li><strong>Instance Type</strong> — t2.micro, m5.large, etc. (CPU + RAM)</li>
+        <li><strong>Storage</strong> — EBS o Instance Store</li>
+        <li><strong>Security Group</strong> — firewall de red</li>
+        <li><strong>User Data</strong> — script de inicialización</li>
+        <li><strong>IAM Role</strong> — permisos para llamar otros servicios AWS</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>EC2 es IaaS — tú gestionas el SO y lo que está encima</li>
+        <li>t2.micro está incluido en el Free Tier</li>
+      </ul></div>`
+  },
+
+  'ec2-sg': {
+    title: 'Security Groups',
+    section: 'EC2 — Máquinas virtuales en la nube',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un <strong>firewall virtual</strong> que controla el tráfico de entrada (inbound) y salida (outbound) de una instancia EC2. Funciona con reglas de allow — no hay deny explícito, todo lo que no está permitido está bloqueado.</p>
+      <h3>Caso real</h3>
+      <p>Tu servidor web en EC2 solo debe aceptar tráfico HTTP (puerto 80) y HTTPS (443) desde cualquier IP, y SSH (puerto 22) solo desde tu IP de casa.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Solo tiene reglas de <strong>Allow</strong>, nunca Deny</li>
+        <li>Por defecto: todo el tráfico de entrada <strong>bloqueado</strong>, todo el de salida <strong>permitido</strong></li>
+        <li>SSH usa el puerto <strong>22</strong>, HTTP el <strong>80</strong>, HTTPS el <strong>443</strong></li>
+      </ul></div>`
+  },
+
+  'ec2-userdata': {
+    title: 'EC2 User Data',
+    section: 'EC2 — Máquinas virtuales en la nube',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un <strong>script que se ejecuta una sola vez</strong> cuando la instancia arranca por primera vez. Sirve para automatizar la configuración inicial sin entrar manualmente.</p>
+      <h3>Caso real</h3>
+      <p>Al lanzar un servidor Java, tu User Data instala automáticamente el JDK, clona tu repositorio de GitHub, y arranca la aplicación Spring Boot.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Se ejecuta con permisos de <strong>root</strong></li>
+        <li>Solo corre en el <strong>primer arranque</strong>, no en reinicios</li>
+      </ul></div>`
+  },
+
+  'ec2-ondemand': {
+    title: 'EC2 On-Demand',
+    section: 'EC2 — Opciones de compra',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Pagas por lo que usas, por hora o por segundo. Sin compromisos, sin contratos. Puedes iniciar y detener cuando quieras.</p>
+      <h3>¿Cuándo usarlo?</h3>
+      <ul>
+        <li>Workloads impredecibles o irregulares</li>
+        <li>Desarrollo y pruebas</li>
+        <li>Aplicaciones nuevas cuyo comportamiento aún no conoces</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Precio más alto por hora, pero sin compromiso</li>
+        <li>Ideal cuando <strong>no sabes cuánto vas a usar</strong></li>
+      </ul></div>`
+  },
+
+  'ec2-reserved': {
+    title: 'EC2 Reserved Instances',
+    section: 'EC2 — Opciones de compra',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Te comprometes a usar una instancia por <strong>1 o 3 años</strong> a cambio de un descuento importante (hasta 72%). Pagas por adelantado (total o parcial) o mensual.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Tipo</th><th>Flexibilidad</th></tr>
+        <tr><td>Standard</td><td>Mayor descuento, no puedes cambiar tipo/región</td></tr>
+        <tr><td>Convertible</td><td>Menor descuento, puedes cambiar familia de instancia</td></tr>
+        <tr><td>Scheduled</td><td>Solo en horarios específicos (ej. solo fines de semana)</td></tr>
+      </table></div>
+      <h3>Caso real</h3>
+      <p>Tu servidor de producción de ControlGastos corre 24/7 todo el año. Comprar una Reserved Instance por 1 año te ahorra ~40% vs On-Demand.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Workloads <strong>predecibles y constantes</strong> = Reserved</li>
+        <li>3 años de compromiso = mayor descuento</li>
+      </ul></div>`
+  },
+
+  'ec2-spot': {
+    title: 'EC2 Spot Instances',
+    section: 'EC2 — Opciones de compra',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Usas la capacidad de AWS que está sin utilizar, con descuentos de hasta <strong>90%</strong>. El riesgo: AWS puede interrumpirlas con 2 minutos de aviso si necesita esa capacidad.</p>
+      <h3>¿Cuándo usarlas?</h3>
+      <ul>
+        <li>Procesamiento por lotes (batch jobs)</li>
+        <li>Análisis de datos o renderizado</li>
+        <li>Workloads tolerantes a interrupciones</li>
+        <li>Machine learning training</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li><strong>NO usar</strong> para bases de datos, servidores web críticos o trabajos que no puedas reintentar</li>
+        <li>El precio más bajo de EC2 — hasta 90% descuento</li>
+      </ul></div>`
+  },
+
+  'ec2-dedicated': {
+    title: 'Dedicated Hosts',
+    section: 'EC2 — Opciones de compra',
+    color: '#fb923c',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un servidor físico <strong>exclusivo para ti</strong>. Nadie más comparte ese hardware. Puedes ver los sockets y cores físicos.</p>
+      <h3>¿Cuándo usarlo?</h3>
+      <ul>
+        <li>Licencias de software atadas al hardware (Oracle, SQL Server por socket)</li>
+        <li>Requisitos regulatorios o de compliance que prohíben hardware compartido</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>El <strong>más caro</strong> de todas las opciones</li>
+        <li>Dedicated Host = el servidor físico completo / Dedicated Instance = solo tu instancia en hardware dedicado</li>
+      </ul></div>`
+  },
+
+  /* =========== STORAGE =========== */
+  'ebs': {
+    title: 'EBS — Elastic Block Store',
+    section: 'Almacenamiento de instancias EC2',
+    color: '#fbbf24',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un <strong>disco duro virtual en la red</strong> que adjuntas a tu instancia EC2. Persiste aunque apagues la instancia. Es como el disco duro externo de tu laptop, pero en la nube.</p>
+      <h3>Características clave</h3>
+      <ul>
+        <li>Vinculado a <strong>una sola AZ</strong></li>
+        <li>Solo puede adjuntarse a <strong>una instancia a la vez</strong> (la mayoría)</li>
+        <li>Persiste al detener/reiniciar la instancia</li>
+        <li>Se puede hacer backup con Snapshots</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>EBS ≠ portátil entre AZs directamente (necesitas Snapshot)</li>
+        <li>Al terminar una instancia, por defecto el EBS raíz <strong>sí se borra</strong></li>
+      </ul></div>`
+  },
+
+  'ebs-snapshot': {
+    title: 'EBS Snapshots',
+    section: 'Almacenamiento de instancias EC2',
+    color: '#fbbf24',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Una <strong>foto del estado de un volumen EBS</strong> en un momento dado. Se guarda en S3 internamente. Sirve para backup y para copiar datos entre AZs o regiones.</p>
+      <h3>Flujo para mover un disco entre AZs</h3>
+      <p>Instancia en us-east-1<strong>a</strong> → crear Snapshot → restaurar Snapshot en us-east-1<strong>b</strong> → nuevo volumen EBS en la nueva AZ</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Los Snapshots son <strong>incrementales</strong> (solo guarda los cambios desde el último)</li>
+        <li>Puedes copiar Snapshots entre regiones para disaster recovery</li>
+        <li>EBS Snapshot Archive = almacenamiento más barato para Snapshots raramente usados</li>
+      </ul></div>`
+  },
+
+  'ami': {
+    title: 'AMI — Amazon Machine Image',
+    section: 'Almacenamiento de instancias EC2',
+    color: '#fbbf24',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Una <strong>imagen personalizada del sistema operativo</strong> con todo preinstalado: SO, configuraciones, software, etc. Es la "plantilla" para lanzar instancias.</p>
+      <h3>Tipos</h3>
+      <ul>
+        <li><strong>AWS Managed</strong> — Amazon Linux, Ubuntu, Windows (listas para usar)</li>
+        <li><strong>AWS Marketplace</strong> — de terceros, ej. una AMI con WordPress preinstalado</li>
+        <li><strong>Custom AMI</strong> — la creas tú con tu configuración exacta</li>
+      </ul>
+      <h3>Caso real</h3>
+      <p>Configuras tu servidor Spring Boot, instalas todo lo necesario, y creas una AMI. Ahora puedes lanzar 10 instancias idénticas en segundos — con ASG por ejemplo.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>AMI está ligada a una <strong>región</strong>, pero puedes copiarla a otras regiones</li>
+        <li>Internamente usa Snapshots de EBS</li>
+      </ul></div>`
+  },
+
+  'instance-store': {
+    title: 'EC2 Instance Store',
+    section: 'Almacenamiento de instancias EC2',
+    color: '#fbbf24',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un disco <strong>físico</strong> adjunto directamente al servidor donde corre tu instancia. Ultra rápido (baja latencia), pero <strong>efímero</strong> — si la instancia se detiene o termina, los datos se pierden.</p>
+      <h3>¿Cuándo usarlo?</h3>
+      <ul>
+        <li>Caché temporal de alta velocidad</li>
+        <li>Datos que se pueden regenerar (buffers, scratch data)</li>
+        <li>Cuando necesitas máximo IOPS</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li><strong>Efímero</strong> = se pierde al detener/terminar la instancia</li>
+        <li>Más rápido que EBS pero sin persistencia</li>
+        <li>No confundir con EBS (que sí persiste)</li>
+      </ul></div>`
+  },
+
+  'efs': {
+    title: 'EFS — Elastic File System',
+    section: 'Almacenamiento de instancias EC2',
+    color: '#fbbf24',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Un <strong>sistema de archivos compartido en red</strong> que puede ser montado por cientos de instancias EC2 al mismo tiempo. Es como un servidor NFS gestionado.</p>
+      <h3>Diferencia clave vs EBS</h3>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>EBS</th><th>EFS</th></tr>
+        <tr><td>Instancias</td><td>1 a la vez</td><td>Cientos simultáneas</td></tr>
+        <tr><td>AZs</td><td>1 sola AZ</td><td>Multi-AZ (regional)</td></tr>
+        <tr><td>SO</td><td>Linux y Windows</td><td>Solo Linux</td></tr>
+        <tr><td>Precio</td><td>Más barato</td><td>~3x EBS</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>EFS es para <strong>Linux</strong> únicamente (NFS)</li>
+        <li>EFS-IA = clase más barata para archivos poco accedidos</li>
+        <li>Si el examen pregunta "compartir archivos entre instancias EC2" → EFS</li>
+      </ul></div>`
+  },
+
+  'fsx': {
+    title: 'FSx — Managed File Systems',
+    section: 'Almacenamiento de instancias EC2',
+    color: '#fbbf24',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Una <strong>familia de sistemas de archivos gestionados</strong> para casos especiales. No es un mecanismo de conectividad — es almacenamiento como servicio.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Variante</th><th>Para qué</th></tr>
+        <tr><td>FSx for Windows</td><td>Servidores Windows que necesitan NTFS/SMB</td></tr>
+        <tr><td>FSx for Lustre</td><td>HPC, machine learning, alto rendimiento en Linux</td></tr>
+        <tr><td>FSx for NetApp</td><td>Multi-protocolo, migración desde NetApp on-prem</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Windows file system compartido" → FSx for Windows</li>
+        <li>"Alto rendimiento HPC/ML" → FSx for Lustre</li>
+        <li>FSx NO es una VPN ni un servicio de conectividad</li>
+      </ul></div>`
+  },
+
+  /* =========== ELB / ASG =========== */
+  'elb': {
+    title: 'ELB — Elastic Load Balancer',
+    section: 'ELB y ASG — Alta disponibilidad',
+    color: '#34d399',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Distribuye automáticamente el <strong>tráfico entrante</strong> entre múltiples instancias EC2 (o servicios). Hace health checks y deja de enviar tráfico a las instancias que fallan.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Tipo</th><th>Nivel</th><th>Uso</th></tr>
+        <tr><td>ALB (Application)</td><td>HTTP/HTTPS (L7)</td><td>Web apps, microservicios, routing por URL</td></tr>
+        <tr><td>NLB (Network)</td><td>TCP/UDP (L4)</td><td>Ultra baja latencia, juegos, IoT</td></tr>
+        <tr><td>GWLB (Gateway)</td><td>IP (L3)</td><td>Firewalls, inspección de paquetes</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Distribuir tráfico HTTP entre EC2" → ALB</li>
+        <li>"Baja latencia TCP" → NLB</li>
+        <li>El ELB puede ser Multi-AZ para alta disponibilidad</li>
+      </ul></div>`
+  },
+
+  'asg': {
+    title: 'ASG — Auto Scaling Group',
+    section: 'ELB y ASG — Alta disponibilidad',
+    color: '#34d399',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Grupo que <strong>escala automáticamente</strong> el número de instancias EC2 según la demanda. Si hay mucho tráfico → agrega instancias. Si hay poco → las elimina. También reemplaza las que fallan.</p>
+      <h3>Caso real</h3>
+      <p>Tu app ControlGastos tiene 2 usuarios normalmente. En diciembre todos hacen el cierre anual y hay 200 usuarios. El ASG escala de 2 a 10 instancias automáticamente y luego vuelve a 2.</p>
+      <h3>Parámetros clave</h3>
+      <ul>
+        <li><strong>Min size</strong> — mínimo de instancias siempre activas</li>
+        <li><strong>Max size</strong> — límite máximo que puede escalar</li>
+        <li><strong>Desired capacity</strong> — el objetivo actual</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>ASG trabaja junto con ELB — el LB dirige tráfico a las instancias del ASG</li>
+        <li>Implementa <strong>elasticidad</strong> en AWS</li>
+      </ul></div>`
+  },
+
+  'conceptos-escala': {
+    title: 'HA vs Escalabilidad vs Elasticidad vs Agilidad',
+    section: 'ELB y ASG — Conceptos clave',
+    color: '#34d399',
+    body: `
+      <h3>Los 4 conceptos que confunden en el examen</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Concepto</th><th>Qué significa</th><th>Ejemplo</th></tr>
+        <tr><td><strong>Alta disponibilidad</strong></td><td>El sistema sigue funcionando aunque algo falle</td><td>Multi-AZ: si falla una AZ, la otra responde</td></tr>
+        <tr><td><strong>Escalabilidad vertical</strong></td><td>Hacer la máquina más grande (más CPU/RAM)</td><td>De t2.micro a t2.xlarge</td></tr>
+        <tr><td><strong>Escalabilidad horizontal</strong></td><td>Agregar más máquinas</td><td>De 2 a 10 instancias EC2</td></tr>
+        <tr><td><strong>Elasticidad</strong></td><td>Escalar automáticamente según la demanda</td><td>ASG que sube y baja según el tráfico</td></tr>
+        <tr><td><strong>Agilidad</strong></td><td>Velocidad para provisionar recursos nuevos</td><td>Lanzar un servidor en minutos, no semanas</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Reduce el tiempo para poner recursos disponibles" → <strong>Agilidad</strong></li>
+        <li>"Se adapta automáticamente a la demanda" → <strong>Elasticidad</strong></li>
+        <li>"El sistema sigue disponible si falla una AZ" → <strong>Alta disponibilidad</strong></li>
+      </ul></div>`
+  },
+
+  /* =========== S3 =========== */
+  's3-buckets': {
+    title: 'Buckets y Objetos S3',
+    section: 'Amazon S3 — Almacenamiento de objetos',
+    color: '#60a5fa',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>S3 almacena <strong>objetos</strong> (archivos) dentro de <strong>buckets</strong> (contenedores). Es almacenamiento de objetos, no de bloques ni archivos.</p>
+      <ul>
+        <li><strong>Bucket</strong> — el contenedor, nombre único a nivel global en toda AWS</li>
+        <li><strong>Objeto</strong> — el archivo, puede pesar hasta 5TB</li>
+        <li><strong>Key</strong> — la "ruta" del objeto dentro del bucket</li>
+      </ul>
+      <h3>Caso real</h3>
+      <p>En ControlGastos usas S3 para guardar los comprobantes de gasto que suben los usuarios. Cada archivo tiene una key como <code>usuarios/juan/2024/enero/factura.pdf</code></p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Bucket name: único <strong>globalmente</strong> en toda AWS</li>
+        <li>Bucket existe en una <strong>región</strong> específica</li>
+        <li>Sin límite de objetos en un bucket</li>
+      </ul></div>`
+  },
+
+  's3-seguridad': {
+    title: 'Seguridad en S3',
+    section: 'Amazon S3 — Almacenamiento de objetos',
+    color: '#60a5fa',
+    body: `
+      <h3>Capas de seguridad</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Mecanismo</th><th>Para qué</th></tr>
+        <tr><td>IAM Policy</td><td>Qué puede hacer un usuario/rol en S3</td></tr>
+        <tr><td>Bucket Policy</td><td>Quién puede acceder al bucket (incluye acceso público)</td></tr>
+        <tr><td>ACLs</td><td>Permisos por objeto (uso menos recomendado)</td></tr>
+        <tr><td>Block Public Access</td><td>Bloquea todo acceso público aunque haya policies que lo permitan</td></tr>
+      </table></div>
+      <h3>Cifrado (SSE)</h3>
+      <ul>
+        <li><strong>SSE-S3</strong> — AWS maneja las llaves. Es el default desde 2023.</li>
+        <li><strong>SSE-KMS</strong> — AWS KMS maneja las llaves (más control y auditoría)</li>
+        <li><strong>SSE-C</strong> — Tú provees las llaves</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>SSE-S3 es el cifrado <strong>por defecto</strong> en todos los buckets nuevos</li>
+        <li>Block Public Access es la primera línea de defensa</li>
+      </ul></div>`
+  },
+
+  's3-versioning': {
+    title: 'Versionado S3',
+    section: 'Amazon S3 — Almacenamiento de objetos',
+    color: '#60a5fa',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Guarda <strong>múltiples versiones</strong> del mismo objeto. Si sobreescribes o borras un archivo, puedes recuperar versiones anteriores.</p>
+      <h3>Detalles importantes</h3>
+      <ul>
+        <li>Se activa a <strong>nivel de bucket</strong>, no objeto ni carpeta</li>
+        <li>Antes de activarlo, los objetos existentes tienen versión <code>null</code></li>
+        <li>Borrar un objeto con versionado = agrega un "delete marker" (recuperable)</li>
+        <li>Una vez activado, solo puedes <strong>suspenderlo</strong>, no desactivarlo</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Versionado es <strong>obligatorio</strong> para habilitar la replicación</li>
+        <li>"Proteger contra borrado accidental" → activar versionado</li>
+      </ul></div>`
+  },
+
+  's3-clases': {
+    title: 'Clases de almacenamiento S3',
+    section: 'Amazon S3 — Almacenamiento de objetos',
+    color: '#60a5fa',
+    body: `
+      <h3>Comparación de clases</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Clase</th><th>Acceso</th><th>Uso típico</th></tr>
+        <tr><td>Standard</td><td>Frecuente, ms</td><td>Datos activos, apps web</td></tr>
+        <tr><td>Standard-IA</td><td>Infrecuente, ms</td><td>Backups accedidos mensualmente</td></tr>
+        <tr><td>One Zone-IA</td><td>Infrecuente, ms</td><td>Datos no críticos, 1 sola AZ</td></tr>
+        <tr><td>Intelligent-Tiering</td><td>Variable</td><td>Patrones de acceso desconocidos</td></tr>
+        <tr><td>Glacier Instant</td><td>Minutos</td><td>Archivos médicos, multimedia</td></tr>
+        <tr><td>Glacier Flexible</td><td>Horas</td><td>Backups anuales</td></tr>
+        <tr><td>Glacier Deep Archive</td><td>12-48h</td><td>Cumplimiento regulatorio 7-10 años</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>IA = costo de almacenamiento menor, pero cobran por <strong>retrieval</strong></li>
+        <li>Duración mínima de almacenamiento: Standard-IA = 30 días, Glacier = 90/180 días</li>
+        <li>Lifecycle rules para mover objetos entre clases automáticamente</li>
+      </ul></div>`
+  },
+
+  's3-replication': {
+    title: 'Replicación S3 — CRR y SRR',
+    section: 'Amazon S3 — Almacenamiento de objetos',
+    color: '#60a5fa',
+    body: `
+      <h3>Dos tipos</h3>
+      <ul>
+        <li><strong>CRR</strong> (Cross-Region Replication) — replica a otro bucket en otra región</li>
+        <li><strong>SRR</strong> (Same-Region Replication) — replica a otro bucket en la misma región</li>
+      </ul>
+      <h3>Requisitos</h3>
+      <ul>
+        <li>Versionado debe estar activado en <strong>ambos buckets</strong> (origen y destino)</li>
+        <li>Solo replica objetos <strong>nuevos</strong> después de activar la replicación</li>
+        <li>Los objetos existentes se replican con S3 Batch Replication</li>
+      </ul>
+      <h3>Casos de uso</h3>
+      <ul>
+        <li>CRR → disaster recovery en otra región, cumplimiento de latencia</li>
+        <li>SRR → agregar logs de múltiples cuentas, replicar entre ambientes</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>La replicación <strong>no es recursiva</strong> (bucket A→B no replica automáticamente a C)</li>
+      </ul></div>`
+  },
+
+  's3-otros': {
+    title: 'S3 Website / Snow Family / Storage Gateway',
+    section: 'Amazon S3 — Almacenamiento de objetos',
+    color: '#60a5fa',
+    body: `
+      <h3>S3 Static Website</h3>
+      <p>Aloja sitios web estáticos (HTML/CSS/JS) directamente desde S3. Muy barato y sin servidor. Tu proyecto ControlGastos usa GitHub Pages pero S3 Website es la alternativa nativa de AWS.</p>
+      <h3>Snow Family</h3>
+      <ul>
+        <li><strong>Snowcone</strong> — pequeño, 8TB, para ubicaciones remotas</li>
+        <li><strong>Snowball Edge</strong> — 80TB, para migrar grandes volúmenes de datos físicamente</li>
+        <li><strong>Snowmobile</strong> — camión para migrar exabytes (datacenter completo)</li>
+      </ul>
+      <h3>Storage Gateway</h3>
+      <p>Solución híbrida: tu servidor on-premise guarda archivos localmente pero se sincronizan a S3 en la nube. Ideal para empresas que migran gradualmente a la nube.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Migrar petabytes sin ancho de banda suficiente" → Snow Family</li>
+        <li>"Extender almacenamiento local a la nube" → Storage Gateway</li>
+      </ul></div>`
+  },
+
+  /* =========== BASES DE DATOS =========== */
+  'rds': {
+    title: 'RDS y Aurora',
+    section: 'Bases de datos y analítica',
+    color: '#4ade80',
+    body: `
+      <h3>RDS (Relational Database Service)</h3>
+      <p>Bases de datos SQL <strong>gestionadas por AWS</strong>: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server. AWS se encarga de parches, backups, failover.</p>
+      <h3>Aurora</h3>
+      <p>Motor SQL propio de AWS. Hasta 5x más rápido que MySQL estándar, 3x que PostgreSQL. Compatible con ambos. Almacenamiento escala automáticamente.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Feature</th><th>Para qué</th></tr>
+        <tr><td>Multi-AZ</td><td>Alta disponibilidad — standby en otra AZ, failover automático</td></tr>
+        <tr><td>Read Replicas</td><td>Escalar lecturas — hasta 15 réplicas de solo lectura</td></tr>
+        <tr><td>Multi-Region</td><td>Disaster recovery en otra región</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Multi-AZ = <strong>disponibilidad</strong> / Read Replica = <strong>rendimiento</strong></li>
+        <li>"SQL gestionado" → RDS o Aurora</li>
+        <li>RDS es PaaS — no tienes acceso al SO subyacente</li>
+      </ul></div>`
+  },
+
+  'dynamodb': {
+    title: 'DynamoDB + DAX',
+    section: 'Bases de datos y analítica',
+    color: '#4ade80',
+    body: `
+      <h3>DynamoDB</h3>
+      <p>Base de datos <strong>NoSQL serverless</strong> de clave-valor/documento. Escala a millones de requests por segundo. Latencia en milisegundos. Sin gestionar servidores.</p>
+      <h3>Casos de uso</h3>
+      <ul>
+        <li>Sesiones de usuario, carritos de compra</li>
+        <li>Datos del juego (leaderboards)</li>
+        <li>Tu ControlGastosChatBot ya lo usa 🎯</li>
+      </ul>
+      <h3>DAX (DynamoDB Accelerator)</h3>
+      <p>Caché en memoria nativo de DynamoDB. Reduce latencia de milisegundos a <strong>microsegundos</strong>. Transparente para la aplicación.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"NoSQL serverless de alta escala" → DynamoDB</li>
+        <li>"Caché para DynamoDB" → DAX (no ElastiCache)</li>
+        <li>DynamoDB Streams = captura cambios en tiempo real</li>
+      </ul></div>`
+  },
+
+  'elasticache': {
+    title: 'ElastiCache',
+    section: 'Bases de datos y analítica',
+    color: '#4ade80',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Servicio gestionado de <strong>base de datos en memoria</strong>. Almacena datos que se acceden frecuentemente para responder ultra rápido, sin ir a la BD principal.</p>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>Redis</th><th>Memcached</th></tr>
+        <tr><td>Persistencia</td><td>Sí</td><td>No</td></tr>
+        <tr><td>Estructuras</td><td>Listas, sets, hashes…</td><td>Solo strings</td></tr>
+        <tr><td>Multi-AZ</td><td>Sí</td><td>No</td></tr>
+        <tr><td>Uso</td><td>Sesiones, rankings, pub/sub</td><td>Caché simple</td></tr>
+      </table></div>
+      <h3>Caso real</h3>
+      <p>Tienes una consulta SQL pesada que tarda 2 segundos. Con ElastiCache guardas el resultado en memoria por 5 minutos — la segunda consulta tarda 1ms.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Reducir carga en RDS" → ElastiCache</li>
+        <li>"Almacenar sesiones" → Redis (ElastiCache)</li>
+      </ul></div>`
+  },
+
+  'redshift': {
+    title: 'Redshift y Athena',
+    section: 'Bases de datos y analítica',
+    color: '#4ade80',
+    body: `
+      <h3>Redshift — Data Warehouse</h3>
+      <p>Base de datos SQL para <strong>analítica a gran escala (OLAP)</strong>. Procesa terabytes de datos históricos. No para transacciones del día a día (eso es OLTP = RDS).</p>
+      <h3>Athena — SQL en S3</h3>
+      <p>Permite hacer queries SQL directamente sobre archivos en S3 (CSV, JSON, Parquet) <strong>sin cargar los datos</strong> en ninguna base de datos. Serverless, pagas por query.</p>
+      <h3>Cuándo usar cada uno</h3>
+      <ul>
+        <li><strong>Redshift</strong> → reportes complejos, analytics continuos, BI</li>
+        <li><strong>Athena</strong> → análisis ad-hoc de logs en S3, exploración rápida</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>OLTP (transacciones) → RDS / OLAP (analytics) → Redshift</li>
+        <li>"SQL sobre S3 sin ETL" → Athena</li>
+      </ul></div>`
+  },
+
+  'glue': {
+    title: 'Glue y QuickSight',
+    section: 'Bases de datos y analítica',
+    color: '#4ade80',
+    body: `
+      <h3>AWS Glue — ETL</h3>
+      <p>Servicio serverless para <strong>Extract, Transform, Load</strong>. Tomas datos de una fuente (S3, RDS), los transformas, y los cargas al destino (Redshift, S3). Incluye un Data Catalog para descubrir tus datos.</p>
+      <h3>Amazon QuickSight — BI/Dashboards</h3>
+      <p>Herramienta de <strong>Business Intelligence serverless</strong>. Conectas a tus fuentes de datos (RDS, Redshift, S3, Athena) y creas dashboards y visualizaciones sin instalar nada.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Preparar/transformar datos para analytics" → Glue</li>
+        <li>"Visualizar datos en dashboards" → QuickSight</li>
+      </ul></div>`
+  },
+
+  'otros-db': {
+    title: 'Neptune / QLDB / DocumentDB',
+    section: 'Bases de datos y analítica',
+    color: '#4ade80',
+    body: `
+      <h3>Neptune — Base de datos de grafos</h3>
+      <p>Para datos muy conectados: redes sociales, grafos de conocimiento, detección de fraude. Ej: "amigos de amigos de amigos" se resuelve fácil con grafos.</p>
+      <h3>QLDB — Ledger Database</h3>
+      <p>Registro <strong>inmutable y verificable criptográficamente</strong> de transacciones. Nadie puede borrar ni modificar el historial. Ideal para finanzas, cadena de suministro.</p>
+      <h3>DocumentDB — MongoDB compatible</h3>
+      <p>Base de datos de documentos JSON, compatible con MongoDB. "Aurora para MongoDB". AWS lo gestiona completamente.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Datos altamente conectados / red social" → Neptune</li>
+        <li>"Historial financiero inmutable" → QLDB</li>
+        <li>"MongoDB gestionado en AWS" → DocumentDB</li>
+      </ul></div>`
+  },
+
+  /* =========== CONTAINERS =========== */
+  'docker-ecs': {
+    title: 'Docker y ECS',
+    section: 'Contenedores y cómputo adicional',
+    color: '#f472b6',
+    body: `
+      <h3>Docker</h3>
+      <p>Tecnología de <strong>contenedores</strong>. Empaqueta tu app con todas sus dependencias en una imagen que corre igual en cualquier entorno.</p>
+      <h3>ECS (Elastic Container Service)</h3>
+      <p>Orquestador de contenedores Docker de AWS. Tú gestionas las instancias EC2 donde corren los contenedores.</p>
+      <h3>Flujo</h3>
+      <p>Creas imagen Docker → la subes a ECR → ECS lanza contenedores a partir de esa imagen en tus instancias EC2.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>ECS = contenedores, tú gestionas el servidor EC2</li>
+        <li>Si no quieres gestionar EC2 → usa Fargate</li>
+      </ul></div>`
+  },
+
+  'fargate': {
+    title: 'AWS Fargate',
+    section: 'Contenedores y cómputo adicional',
+    color: '#f472b6',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Ejecuta contenedores Docker <strong>sin gestionar servidores</strong>. Serverless para contenedores. Tú defines CPU y memoria; AWS provisiona la infraestructura.</p>
+      <h3>ECS vs Fargate</h3>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>ECS</th><th>Fargate</th></tr>
+        <tr><td>Servidores</td><td>Tú gestionas EC2</td><td>AWS gestiona todo</td></tr>
+        <tr><td>Control</td><td>Mayor</td><td>Menor</td></tr>
+        <tr><td>Operación</td><td>Más trabajo</td><td>Más sencillo</td></tr>
+        <tr><td>Precio</td><td>Más barato</td><td>Más caro</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Correr contenedores sin gestionar infraestructura" → Fargate</li>
+        <li>Fargate es serverless — pagas por los recursos del contenedor</li>
+      </ul></div>`
+  },
+
+  'ecr-batch': {
+    title: 'ECR / Batch / Lightsail',
+    section: 'Contenedores y cómputo adicional',
+    color: '#f472b6',
+    body: `
+      <h3>ECR — Elastic Container Registry</h3>
+      <p>Repositorio privado de imágenes Docker en AWS. Como Docker Hub pero privado y dentro de tu cuenta. ECS/Fargate toman las imágenes desde ECR.</p>
+      <h3>AWS Batch</h3>
+      <p>Ejecuta trabajos por lotes a gran escala. AWS provisiona EC2 o Spot Instances automáticamente cuando hay trabajo, y las termina al acabar. Ideal para procesamiento masivo.</p>
+      <h3>Lightsail</h3>
+      <p>La opción más sencilla y barata de AWS. Servidor + red + almacenamiento + base de datos en un paquete a precio fijo. Para apps simples, blogs, proyectos pequeños.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Guardar imágenes Docker en AWS" → ECR</li>
+        <li>"App simple con precio predecible" → Lightsail</li>
+      </ul></div>`
+  },
+
+  /* =========== DEPLOY =========== */
+  'cloudformation': {
+    title: 'AWS CloudFormation',
+    section: 'Despliegue y gestión de infraestructura',
+    color: '#94a3b8',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Servicio de <strong>Infraestructura como Código (IaC)</strong>. Describes toda tu infraestructura en un archivo YAML/JSON (template) y AWS crea todo automáticamente.</p>
+      <h3>Caso real</h3>
+      <p>En vez de crear manualmente: VPC → Subnets → EC2 → RDS → Security Groups, escribes un template YAML y CloudFormation crea todo en orden correcto en 5 minutos.</p>
+      <h3>Ventajas</h3>
+      <ul>
+        <li>Reproducible — mismo template = misma infra siempre</li>
+        <li>Versionable en Git</li>
+        <li>Si algo falla, hace rollback automático</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Crear infra repetible como código" → CloudFormation</li>
+        <li>Stack = un conjunto de recursos creados por un template</li>
+      </ul></div>`
+  },
+
+  'cdk': {
+    title: 'AWS CDK',
+    section: 'Despliegue y gestión de infraestructura',
+    color: '#94a3b8',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p><strong>Cloud Development Kit</strong>. Define tu infraestructura usando un lenguaje de programación real (Java, TypeScript, Python, etc.) en vez de YAML. Por debajo genera CloudFormation.</p>
+      <h3>CDK vs CloudFormation</h3>
+      <ul>
+        <li><strong>CloudFormation</strong> → YAML/JSON declarativo</li>
+        <li><strong>CDK</strong> → código real con bucles, condiciones, herencia</li>
+      </ul>
+      <p>Para un backend developer como tú, CDK es más natural que escribir YAML.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>CDK → genera CloudFormation → despliega en AWS</li>
+        <li>"IaC usando lenguaje de programación" → CDK</li>
+      </ul></div>`
+  },
+
+  'beanstalk': {
+    title: 'Elastic Beanstalk',
+    section: 'Despliegue y gestión de infraestructura',
+    color: '#94a3b8',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Servicio <strong>PaaS</strong> de AWS. Subes tu código (Java JAR, Python, Node.js, etc.) y Beanstalk provisiona automáticamente EC2, ELB, ASG, y RDS. Tú solo te preocupas por el código.</p>
+      <h3>¿Cuándo usarlo?</h3>
+      <p>Cuando quieres desplegar rápido sin aprender toda la infraestructura de AWS. Perfecto para un MVP o cuando el equipo es pequeño.</p>
+      <h3>Beanstalk vs CloudFormation</h3>
+      <ul>
+        <li><strong>Beanstalk</strong> → opinionado, para apps web comunes, menos control</li>
+        <li><strong>CloudFormation</strong> → cualquier tipo de infra, total control</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>Beanstalk es PaaS — el desarrollador no gestiona la infra</li>
+        <li>Gratis — pagas solo por los recursos que crea (EC2, RDS…)</li>
+      </ul></div>`
+  },
+
+  'cicd': {
+    title: 'CI/CD en AWS: Code Suite',
+    section: 'Despliegue y gestión de infraestructura',
+    color: '#94a3b8',
+    body: `
+      <h3>Los 4 servicios de CI/CD de AWS</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Servicio</th><th>Equivalente</th><th>Para qué</th></tr>
+        <tr><td>CodeCommit</td><td>GitHub</td><td>Repositorio Git privado en AWS</td></tr>
+        <tr><td>CodeBuild</td><td>GitHub Actions</td><td>Compila, testea y genera artefactos</td></tr>
+        <tr><td>CodeDeploy</td><td>Argo CD</td><td>Despliega en EC2, Lambda, ECS</td></tr>
+        <tr><td>CodePipeline</td><td>Jenkins</td><td>Orquesta todo el flujo CI/CD</td></tr>
+      </table></div>
+      <h3>Flujo típico</h3>
+      <p>Push a CodeCommit → CodeBuild compila → CodeDeploy despliega → todo orquestado por CodePipeline</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>CodeArtifact = repositorio de paquetes (Maven, npm, pip)</li>
+        <li>"Pipeline de CI/CD nativo en AWS" → CodePipeline</li>
+      </ul></div>`
+  },
+
+  'ssm': {
+    title: 'Systems Manager (SSM)',
+    section: 'Despliegue y gestión de infraestructura',
+    color: '#94a3b8',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Suite de herramientas para <strong>gestionar instancias EC2</strong> (y servidores on-premise) de forma centralizada, sin necesitar SSH ni abrir puertos.</p>
+      <h3>Herramientas clave</h3>
+      <ul>
+        <li><strong>Session Manager</strong> — terminal en el browser, sin SSH, sin puerto 22</li>
+        <li><strong>Parameter Store</strong> — almacena configuraciones y secretos de forma segura (como variables de entorno)</li>
+        <li><strong>Patch Manager</strong> — aplica parches de seguridad automáticamente</li>
+        <li><strong>Run Command</strong> — ejecuta comandos en múltiples instancias a la vez</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Acceder a EC2 sin SSH ni par de claves" → SSM Session Manager</li>
+        <li>"Guardar variables de entorno/secretos" → SSM Parameter Store (o Secrets Manager)</td></li>
+      </ul></div>`
+  },
+
+  /* =========== GLOBAL =========== */
+  'route53': {
+    title: 'Amazon Route 53',
+    section: 'Infraestructura global de AWS',
+    color: '#22d3ee',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Servicio de <strong>DNS gestionado</strong> de AWS. Traduce nombres de dominio (miapp.com) a direcciones IP. También hace routing inteligente y failover.</p>
+      <h3>Políticas de routing</h3>
+      <ul>
+        <li><strong>Simple</strong> — un dominio → una IP</li>
+        <li><strong>Weighted</strong> — 70% al servidor A, 30% al B (para A/B testing)</li>
+        <li><strong>Latency</strong> — dirige al servidor más cercano al usuario</li>
+        <li><strong>Failover</strong> — si el primario falla, redirige al secundario</li>
+        <li><strong>Geolocation</strong> — según país del usuario</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"DNS gestionado con failover" → Route 53</li>
+        <li>Route 53 también puede registrar dominios</li>
+      </ul></div>`
+  },
+
+  'cloudfront': {
+    title: 'Amazon CloudFront',
+    section: 'Infraestructura global de AWS',
+    color: '#22d3ee',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p><strong>CDN (Content Delivery Network)</strong> global de AWS. Cachea tu contenido en ~400 Edge Locations alrededor del mundo para entregarlo rápido a usuarios en cualquier país.</p>
+      <h3>Caso real</h3>
+      <p>Tu app ControlGastos tiene usuarios en Lima, Madrid y Buenos Aires. Con CloudFront, los archivos JS/CSS/imágenes se cachean en los Edge Locations más cercanos a cada uno — la carga es hasta 10x más rápida.</p>
+      <h3>Orígenes compatibles</h3>
+      <ul>
+        <li>S3 bucket (estático)</li>
+        <li>EC2 o ALB (dinámico)</li>
+        <li>Cualquier servidor HTTP</li>
+      </ul>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Contenido más rápido a usuarios globales" → CloudFront</li>
+        <li>CloudFront + S3 = hosting estático seguro y rápido</li>
+      </ul></div>`
+  },
+
+  'global-accelerator': {
+    title: 'AWS Global Accelerator',
+    section: 'Infraestructura global de AWS',
+    color: '#22d3ee',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Mejora el rendimiento de tus aplicaciones enrutando el tráfico por la <strong>red interna de AWS</strong> en vez del internet público, que es menos predecible.</p>
+      <h3>CloudFront vs Global Accelerator</h3>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>CloudFront</th><th>Global Accelerator</th></tr>
+        <tr><td>Tipo</td><td>CDN — cachea contenido</td><td>Red — enruta tráfico</td></tr>
+        <tr><td>Ideal para</td><td>Contenido estático/media</td><td>Apps TCP/UDP, gaming, IoT</td></tr>
+        <tr><td>IPs fijas</td><td>No</td><td>Sí (2 Anycast IPs)</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"IPs estáticas globales para tu app" → Global Accelerator</li>
+        <li>"Caché de contenido global" → CloudFront</li>
+      </ul></div>`
+  },
+
+  's3-transfer': {
+    title: 'S3 Transfer Acceleration',
+    section: 'Infraestructura global de AWS',
+    color: '#22d3ee',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Acelera la subida de archivos a S3 usando las <strong>Edge Locations de CloudFront</strong>. En vez de subir directamente a la región (que puede estar lejos), subes al Edge Location más cercano y AWS usa su red interna para moverlo al bucket.</p>
+      <h3>Caso real</h3>
+      <p>Tienes un bucket en us-east-1 (Virginia) y un usuario en Lima sube un archivo de 500MB. Sin esta feature: sube por internet desde Lima hasta Virginia. Con ella: sube al Edge Location en Lima → red de AWS → Virginia. Mucho más rápido.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Subir archivos a S3 más rápido desde cualquier parte del mundo" → S3 Transfer Acceleration</li>
+        <li>Tiene un costo adicional por los datos transferidos</li>
+      </ul></div>`
+  },
+
+  'outposts': {
+    title: 'Outposts / WaveLength / Local Zones',
+    section: 'Infraestructura global de AWS',
+    color: '#22d3ee',
+    body: `
+      <h3>AWS Outposts</h3>
+      <p>AWS te envía un <strong>rack físico</strong> a tu propio datacenter. Corres servicios de AWS (EC2, RDS, EKS) on-premise, pero gestionados por AWS. Para empresas con requisitos de datos locales.</p>
+      <h3>AWS WaveLength</h3>
+      <p>Infraestructura de AWS <strong>dentro de datacenters de operadoras 5G</strong>. Ultra baja latencia (1-10ms) para apps móviles que necesitan respuesta en tiempo real: AR/VR, juegos, cirugía remota.</p>
+      <h3>AWS Local Zones</h3>
+      <p>Extensiones de una región AWS <strong>más cerca de ciudades importantes</strong>. Para apps que necesitan latencia <10ms en áreas metropolitanas específicas.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"AWS en tu datacenter físico" → Outposts</li>
+        <li>"Ultra baja latencia con 5G" → WaveLength</li>
+        <li>"Acercar AWS a una ciudad" → Local Zones</li>
+      </ul></div>`
+  },
+
+  /* =========== INTEGRATIONS =========== */
+  'sqs': {
+    title: 'Amazon SQS',
+    section: 'Integraciones del Cloud — Mensajería',
+    color: '#c084fc',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p><strong>Cola de mensajes</strong> para desacoplar componentes de una aplicación. El productor manda mensajes a la cola; el consumidor los lee cuando está listo. Si el consumidor falla, el mensaje no se pierde.</p>
+      <h3>Caso real con ControlGastos</h3>
+      <p>Usuario sube comprobante → API Gateway manda mensaje a SQS → Lambda procesa cuando puede → si Lambda falla, el mensaje se reintenta automáticamente.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Standard</th><th>FIFO</th></tr>
+        <tr><td>Orden no garantizado</td><td>Orden garantizado</td></tr>
+        <tr><td>Al menos 1 vez (puede duplicar)</td><td>Exactamente 1 vez</td></tr>
+        <tr><td>Throughput ilimitado</td><td>300 msg/seg (3000 con batch)</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Desacoplar microservicios" → SQS</li>
+        <li>"Orden garantizado y sin duplicados" → SQS FIFO</li>
+        <li>Dead Letter Queue (DLQ) = cola para mensajes que fallaron N veces</li>
+        <li>SQS es pull — el consumidor va a buscar los mensajes</li>
+      </ul></div>`
+  },
+
+  'sns': {
+    title: 'Amazon SNS',
+    section: 'Integraciones del Cloud — Mensajería',
+    color: '#c084fc',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Servicio de <strong>notificaciones pub/sub</strong>. Un publicador manda un mensaje a un "topic" y SNS lo distribuye automáticamente a <strong>todos los suscriptores</strong> simultáneamente.</p>
+      <h3>SQS vs SNS</h3>
+      <div class="table-wrap"><table>
+        <tr><th></th><th>SQS</th><th>SNS</th></tr>
+        <tr><td>Modelo</td><td>Cola (1 a 1)</td><td>Pub/Sub (1 a N)</td></tr>
+        <tr><td>Entrega</td><td>Pull — consumidor busca</td><td>Push — SNS empuja</td></tr>
+        <tr><td>Destinos</td><td>Un consumidor a la vez</td><td>Múltiples en paralelo</td></tr>
+      </table></div>
+      <h3>Patrón fan-out (SNS + SQS)</h3>
+      <p>SNS publica → múltiples colas SQS reciben el mismo mensaje → cada cola tiene su propio procesador. Muy común en microservicios.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Notificar a múltiples servicios a la vez" → SNS</li>
+        <li>Suscriptores: SQS, Lambda, email, HTTP, SMS</li>
+      </ul></div>`
+  },
+
+  'kinesis': {
+    title: 'Amazon Kinesis',
+    section: 'Integraciones del Cloud — Mensajería',
+    color: '#c084fc',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Plataforma para <strong>procesamiento de datos en streaming en tiempo real</strong>. Ingesta y analiza grandes flujos de datos continuos (logs, clicks, eventos de IoT, transacciones).</p>
+      <h3>Variantes</h3>
+      <ul>
+        <li><strong>Kinesis Data Streams</strong> — ingesta de datos, retención 1-365 días</li>
+        <li><strong>Kinesis Data Firehose</strong> — carga datos directamente a S3, Redshift, OpenSearch</li>
+        <li><strong>Kinesis Data Analytics</strong> — análisis en tiempo real con SQL sobre el stream</li>
+      </ul>
+      <h3>SQS vs Kinesis</h3>
+      <p>SQS = cola para mensajes individuales (tareas). Kinesis = stream de datos continuos a gran volumen para análisis.</p>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Análisis en tiempo real de logs/clicks/IoT" → Kinesis</li>
+        <li>"Cargar datos a S3 automáticamente" → Kinesis Firehose</li>
+      </ul></div>`
+  },
+
+  'mq': {
+    title: 'Amazon MQ',
+    section: 'Integraciones del Cloud — Mensajería',
+    color: '#c084fc',
+    body: `
+      <h3>¿Qué es?</h3>
+      <p>Servicio de <strong>message broker gestionado</strong> basado en Apache ActiveMQ y RabbitMQ. Para empresas que ya usan estos brokers on-premise y quieren migrar a la nube sin reescribir código.</p>
+      <h3>Amazon MQ vs SQS/SNS</h3>
+      <div class="table-wrap"><table>
+        <tr><th>Amazon MQ</th><th>SQS / SNS</th></tr>
+        <tr><td>Migrar app existente (MQTT, AMQP, STOMP)</td><td>Apps nuevas en AWS</td></tr>
+        <tr><td>ActiveMQ / RabbitMQ compatible</td><td>APIs propietarias de AWS</td></tr>
+        <tr><td>Menor escala</td><td>Escala masiva</td></tr>
+      </table></div>
+      <div class="exam-box"><strong>🎯 EXAMEN</strong><ul>
+        <li>"Migrar broker on-premise a la nube" → Amazon MQ</li>
+        <li>"App nueva en AWS que necesita cola" → SQS (no Amazon MQ)</li>
+      </ul></div>`
+  }
+
+};
+
+function openModal(key) {
+  const item = data[key];
+  if (!item) return;
+  document.getElementById('modal-title').textContent = item.title;
+  const secLabel = document.getElementById('modal-section');
+  secLabel.textContent = item.section;
+  secLabel.style.color = item.color;
+  document.getElementById('modal-body').innerHTML = item.body;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeOnOverlay(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
